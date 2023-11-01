@@ -1,9 +1,9 @@
 ## Choix technologiques
-Nous avons opté pour utiliser `GitHub Actions` pour lancer notre pipeline CI/CD. Cette choix technologique est convénient, puisque tout notre code ainsi que le tableau Kanban sont déjà hébergés sur GitHub, ce qui facilite la gestion de CI/CD qui se fait à partir du GitHub aussi. 
+Nous avons opté pour utiliser GitHub Actions pour lancer notre pipeline CI/CD. Cette choix technologique est convénient, puisque tout notre code ainsi que le tableau Kanban sont déjà hébergés sur GitHub, ce qui facilite la gestion de CI/CD qui se fait à partir du GitHub aussi. 
 
 ## Étapes pipeline
 
-Notre pipeline est lancée sur GitHub Action à chaque fois qu'il y a un `push` dans la branche `main`. Mais étant donné que notre politique de branches ne permet pas aux collaborateurs de faire le faire sans avoir à passer par un `Pull Request` (PR), la pipeline est donc lancée à chaque fois qu'un PR est `merge`.
+Notre pipeline est lancée sur GitHub Actions à chaque fois qu'il y a un `push` dans la branche `main`. Mais étant donné que notre politique de branches ne permet pas aux collaborateurs de faire le faire sans avoir à passer par un `Pull Request` (PR), la pipeline est donc lancée à chaque fois qu'un PR est `merge`.
 
 La pipeline comporte plusieurs étapes qu'elle fait en séquence:
 1) Elle installe les dépendences nécessaires pour faire la vérification de lynting et de formatage du code par la suite dans le même `workflow`. Elle installe aussi les dépendences pour Python et la base de données qui est testé dans la pipeline.
