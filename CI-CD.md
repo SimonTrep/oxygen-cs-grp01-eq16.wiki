@@ -1,5 +1,5 @@
-## Pipeline
-Nous avons opté pour utiliser GitHub Actions pour lancer notre pipeline CI/CD. Cette choix technologique est convénient, puisque tout notre code ainsi que le tableau Kanban sont déjà hébergés sur GitHub, ce qui facilite la gestion de CI/CD qui se fait à partir du GitHub aussi. 
+## Choix technologiques
+Nous avons opté pour utiliser `GitHub Actions` pour lancer notre pipeline CI/CD. Cette choix technologique est convénient, puisque tout notre code ainsi que le tableau Kanban sont déjà hébergés sur GitHub, ce qui facilite la gestion de CI/CD qui se fait à partir du GitHub aussi. 
 
 ## Étapes pipeline
 
