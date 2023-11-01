@@ -26,7 +26,7 @@ La pipeline comporte plusieurs étapes qu'elle fait en séquence:
 ## Amélioration continue - points à améliorer
 
 ### Récupération des secrets de GitHub
-On aimerait mettre en place des bonnes pratiques de sécurité dans notre projet et donc utiliser les secrets définis dans notre dépôt GitHub dans notre pipeline. Les secrets récupérés doivent en théorie être utilisés à l'aide de commande ${{ secrets.NOM_DU_SECRET }}, mais pour l'instant l'équipe investigue pourquoi on n'est pas capable de le faire.
+On aimerait mettre en place des bonnes pratiques de sécurité dans notre projet et donc utiliser les secrets définis dans notre dépôt GitHub dans notre pipeline. Les secrets récupérés doivent en théorie être utilisés à l'aide de commande `${{ secrets.NOM_DU_SECRET }}`, mais pour l'instant l'équipe investigue pourquoi on n'est pas capable de le faire.
 
 ### Lancement des tests après le `build` d'image Docker
 On aimerait ajouter une étape des tests juste après que l'image Docker soit construit pour vérifier si l'image est fonctionnel. 
