@@ -10,17 +10,17 @@ La pipeline comporte plusieurs étapes qu'elle fait en séquence:
 
 2) Elle installe un driver ODBC pour la base de données. Sans ce driver, il n'est pas possible de rouler nos tests.
 
-3) Elle exécute les tests avec `unittest` et s'arrête dès que un test échoue. Voir section Tests unitaires pour plus d'informations.
+3) Elle exécute les tests avec `unittest` et s'arrête dès que un test échoue. Voir section [Tests unitaires](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/wiki/CI-CD#tests-unitaires) pour plus d'informations.
 
-4) Elle fait la vérification de lynting avec `pylint` et s'arrête si cette étape a échoué. Voir section Analyse de code statique et de formatage pour plus d'informations.
+4) Elle fait la vérification de lynting avec `pylint` et s'arrête si cette étape a échoué. Voir section [Analyse de code statique et de formatage](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/wiki/CI-CD#analyse-de-code-statique-et-de-formatage) pour plus d'informations.
 
-5) Elle fait la vérification de formatatge avec `black` et s'arrête si cette étape a échoué. Voir section Analyse de code statique et de formatage pour plus d'informations.
+5) Elle fait la vérification de formatatge avec `black` et s'arrête si cette étape a échoué. Voir section [Analyse de code statique et de formatage](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/wiki/CI-CD#analyse-de-code-statique-et-de-formatage) pour plus d'informations.
 
-6) Elle construit l'image Docker. Cette étape est toujours en train d'être améliorée puisque à cette étape-ci on aimerait comprimer l'image après qu'il soit construit. **Par contre, lors de l'intégration de la fonctionnalité de la base de données dans l'application nous avons remarqué que le logiciel qui fait la compression (** `docker-slim` **) a enlevé le driver ODBC, ce qui a fait en sorte que l'image n'était plus fonctionnel.** Pour cette raison, nous avons enlevé la partie de compression et on travaille sur une solution alternative pour réduire la taille d'image sans le briser. Voir section Construction de l'image Docker pour plus d'informations.
+6) Elle construit l'image Docker. Cette étape est toujours en train d'être améliorée puisque à cette étape-ci on aimerait comprimer l'image après qu'il soit construit. **Par contre, lors de l'intégration de la fonctionnalité de la base de données dans l'application nous avons remarqué que le logiciel qui fait la compression (** `docker-slim` **) a enlevé le driver ODBC, ce qui a fait en sorte que l'image n'était plus fonctionnel.** Pour cette raison, nous avons enlevé la partie de compression et on travaille sur une solution alternative pour réduire la taille d'image sans le briser. Voir section [Construction de l'image Docker](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/wiki/CI-CD#construction-de-limage-docker) pour plus d'informations.
 
-7) Elle s'authentifie dans DockerHub à partir de `username` et `token` de notre équipe. Voir section Déploiement de l'image sur DockerHub pour plus d'informations.
+7) Elle s'authentifie dans DockerHub à partir de `username` et `token` de notre équipe. Voir section [Déploiement de l'image sur DockerHub](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/wiki/CI-CD#d%C3%A9ploiement-de-limage-sur-dockerhub) pour plus d'informations.
 
-8) Elle ionvoie l'image sur DockerHub lorsque toutes les étapes précédantes ont réussi. Voir section Déploiement de l'image sur DockerHub pour plus d'informations.
+8) Elle ionvoie l'image sur DockerHub lorsque toutes les étapes précédantes ont réussi. Voir section [Déploiement de l'image sur DockerHub](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/wiki/CI-CD#d%C3%A9ploiement-de-limage-sur-dockerhub) pour plus d'informations.
 
 
 
