@@ -13,3 +13,7 @@ Pour que notre application soit plus flexible, nous avons utilisé des variables
 Ces variables d'environnement ont été mis dans un fichier `.env`. Ce fichier n'est pas `push` sur GitHub pour des raisons de sécurité.
 
 Pour pouvoir utiliser ces variables, on utilise dans le code une librarie `dotenv` dont la méthode `load_dotenv` qui permet de charger les variables trouvés dans `.env` pour que l'application puisse les utiliser par la suite. Lorsqu'ils ont chargés, l'application les récupère avec la méthode `os.getenv("NOM_DE_VARIABLE")`.
+
+
+Avoir ces variables d'environnements nous permet aussi de rouler nos images Docker de façons différentes en passant un paramètre `--env=file` un fichier contenant des variables souhaités. Par exemple:
+`docker run --env-file=.env oxygen-cs:latest`
