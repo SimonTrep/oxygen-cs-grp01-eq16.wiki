@@ -6,9 +6,9 @@ Pour plus d'information sur cette base de données et la justification du choix 
 
 ## Données sauvegardées
 
-Comme exigée, une sauvegarde de la température ainsi qu'un timestamp est sauvegardé a chaque "tick".
+Comme exigée, une sauvegarde de la température ainsi qu'un timestamp est sauvegardé a chaque "tick".  Nous récupérons l'information provenant de l'API HVAC afind e le sauvegarder dans la base de données de l'équipe.
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/58221264/f4fa6cf0-65e0-4846-bfe3-dd752aed33f9)
 
-Une sauvegarde des actions posées est également fait quand un événement survient.
+Une sauvegarde des actions posées est également fait quand un événement survient. Nous récupérons l'information provenant de l'API HVAC afind e le sauvegarder dans la base de données de l'équipe.
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/58221264/74689d3c-74ce-410c-8e4e-01446b4cf509)
 
