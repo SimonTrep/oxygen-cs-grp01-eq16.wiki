@@ -11,7 +11,12 @@ L'idée pour la construction de l'image est qu'on prend une image de base par d�
 Nous avons utilisé un outil `docker-slim` pour faire la compréssion de l'image. Après l'installation de ce logiciel (voir le [lien](https://github.com/slimtoolkit/slim)) il s'agit de lancer la commande `docker-slim` avec des paramètres souhaités et ceci va produire un image comprimé. Dans notre cas, nous avons roulé la commande suivante: 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/40e22f52-85e7-4fb0-994e-42dfc8cae7bc)
 
-Donc en donnant l'image nommé `oxygen-cs:1`, cette commande va produire un image nommé: `oxygen-cs.slim:latest`. Un image qu'on produisait avec la compréssion était de l'ordre de 300 Mo, et `docker-slim` l'a compressé jusqu'à 25 Mo.
+Donc en donnant l'image nommé `oxygen-cs:1`, cette commande va produire un image nommé: `oxygen-cs.slim:latest`. Un image qu'on produisait avec la compréssion était de l'ordre de 300 Mo, et `docker-slim` l'a compressé jusqu'à 8 Mo.
+
+On a déployé cet image compressé sur DockerHub sous le nom `log680eq16/oxygen-cs:v1`:
+https://hub.docker.com/repository/docker/log680eq16/oxygen-cs/tags?page=1&ordering=last_updated
+`docker pull log680eq16/oxygen-cs:v1`
+`docker run --env-file=.env log680eq16/oxygen-cs:v1`
 
 ## Problèmes rencontrés
 
