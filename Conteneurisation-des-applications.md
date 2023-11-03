@@ -14,9 +14,9 @@ Nous avons utilisé un outil `docker-slim` pour faire la compréssion de l'image
 Donc en donnant l'image nommé `oxygen-cs:1`, cette commande va produire un image nommé: `oxygen-cs.slim:latest`. Un image qu'on produisait avec la compréssion était de l'ordre de 300 Mo, et `docker-slim` l'a compressé jusqu'à 8 Mo.
 
 On a déployé cet image compressé sur DockerHub sous le nom `log680eq16/oxygen-cs:v1`:
-https://hub.docker.com/repository/docker/log680eq16/oxygen-cs/tags?page=1&ordering=last_updated
-`docker pull log680eq16/oxygen-cs:v1`
-`docker run --env-file=.env log680eq16/oxygen-cs:v1`
+- https://hub.docker.com/repository/docker/log680eq16/oxygen-cs/tags?page=1&ordering=last_updated
+- `docker pull log680eq16/oxygen-cs:v1`
+- `docker run --env-file=.env log680eq16/oxygen-cs:v1`
 
 ## Problèmes rencontrés
 
