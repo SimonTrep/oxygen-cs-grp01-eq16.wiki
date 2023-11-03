@@ -22,6 +22,17 @@ La pipeline comporte plusieurs étapes qu'elle fait en séquence:
 
 8) Elle ionvoie l'image sur DockerHub lorsque toutes les étapes précédantes ont réussi. Voir section [Déploiement de l'image sur DockerHub](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/wiki/CI-CD#d%C3%A9ploiement-de-limage-sur-dockerhub) pour plus d'informations.
 
+## Déclenchement pipeline
+#### `Push` sur une branche `remote` quelconque
+La pipeline est déclenché à chaque fois qu'il y a un `push` sur n'importe quelle branche `remote`. Un job nommé `test` avec les étapes de Tests, Analyse de lynting et de formatage sont exécutés:
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/776b4ba0-343e-41b4-b1a3-003114591e29)
+
+#### `Push` sur la branche `main` via un `Pull request`
+
+Lorsqu'il y a un `push` sur la branche `main` via un `Pull request` (notre politique de branches ne permet pas de `push` directement sur `main` sauf si le `push` est fait par le `owner` de notre dépôt GitHub), deux jobs sont exécutés l'un après l'autre: 
+- un job nommé `test` avec les étapes de Tests, Analyse de lynting et de formatage
+- un job nommé `deploy` qui se déclenche lorsque le job `test` a réussi
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/1907043b-e84f-4e36-89c9-7d56522a1088)
 
 
 ## Tests unitaires
@@ -61,6 +72,7 @@ L'url vers notre dépôt DockerHub où se trouvent nos images publiés : https:/
 
 ### Récupération des secrets de GitHub
 ~~On aimerait mettre en place des bonnes pratiques de sécurité dans notre projet et donc utiliser les secrets définis dans notre dépôt GitHub dans notre pipeline. Les secrets récupérés doivent en théorie être utilisés à l'aide de commande `${{ secrets.NOM_DU_SECRET }}`, mais pour l'instant l'équipe investigue pourquoi on n'est pas capable de le faire.~~
+
 Fixe trouvé!
 
 ### Lancement des tests après le `build` d'image Docker
