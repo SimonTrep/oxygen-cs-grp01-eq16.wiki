@@ -1,13 +1,13 @@
 Pour que notre application soit plus flexible, nous avons utilisé des variables d'environnement suivants:
-`HOST` : Lien url vers le sitet de HVAC Simulator
-`TOKEN`: Token qui nous a été donné par le chargé de laboratoire
-`DATABASE_SERVER_NAME` : Nom de serveur de la base de données où on stocke les données réçu de HVAC Simulator
-`DATABASE_NAME` : Nom de la base de donnée
-`USER_NAME` : Nom de l'utilisateur de la base de données
-`USER_PASSWORD` : Mot de passe de la base de donnée de l'utilisateur
-`TICKETS` : La fréquence à laquelle on réçoit les données
-`T_MAX` : Température maximale que la pièce puisse atteindre
-`T_MIN` : Température minimale que la pièce puisse atteindre
+- `HOST` : Lien url vers le sitet de HVAC Simulator
+- `TOKEN`: Token qui nous a été donné par le chargé de laboratoire
+- `DATABASE_SERVER_NAME` : Nom de serveur de la base de données où on stocke les données réçu de HVAC Simulator
+- `DATABASE_NAME` : Nom de la base de donnée
+- `USER_NAME` : Nom de l'utilisateur de la base de données
+- `USER_PASSWORD` : Mot de passe de la base de donnée de l'utilisateur
+- `TICKETS` : La fréquence à laquelle on réçoit les données
+- `T_MAX` : Température maximale que la pièce puisse atteindre
+- `T_MIN` : Température minimale que la pièce puisse atteindre
 
 
 Ces variables d'environnement ont été mis dans un fichier `.env`. Ce fichier n'est pas `push` sur GitHub pour des raisons de sécurité.
