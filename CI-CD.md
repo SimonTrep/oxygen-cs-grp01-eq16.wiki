@@ -26,6 +26,8 @@ La pipeline comporte plusieurs étapes qu'elle fait en séquence:
 #### `Push` sur une branche `remote` quelconque
 La pipeline est déclenché à chaque fois qu'il y a un `push` sur n'importe quelle branche `remote`. Un job nommé `test` avec les étapes de Tests, Analyse de lynting et de formatage sont exécutés:
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/776b4ba0-343e-41b4-b1a3-003114591e29)
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/cf96b17e-d18f-4981-8a73-4d63db6b822d)
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/6c0715cc-4006-49de-9cd7-0232a8b91b5b)
 
 #### `Push` sur la branche `main` via un `Pull request`
 
@@ -33,6 +35,8 @@ Lorsqu'il y a un `push` sur la branche `main` via un `Pull request` (notre polit
 - un job nommé `test` avec les étapes de Tests, Analyse de lynting et de formatage
 - un job nommé `deploy` qui se déclenche lorsque le job `test` a réussi
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/1907043b-e84f-4e36-89c9-7d56522a1088)
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/1a72fc21-3ca0-456b-acfa-b3ec4317a192)
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/a78cd65a-a6cf-4306-ad1a-b61f1e4f79af)
 
 
 ## Tests unitaires
@@ -73,7 +77,13 @@ L'url vers notre dépôt DockerHub où se trouvent nos images publiés : https:/
 ### Récupération des secrets de GitHub
 ~~On aimerait mettre en place des bonnes pratiques de sécurité dans notre projet et donc utiliser les secrets définis dans notre dépôt GitHub dans notre pipeline. Les secrets récupérés doivent en théorie être utilisés à l'aide de commande `${{ secrets.NOM_DU_SECRET }}`, mais pour l'instant l'équipe investigue pourquoi on n'est pas capable de le faire.~~
 
-Fixe trouvé!
+Fix trouvé!
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/d0da3833-911e-4c2f-a3da-0b23c9f2f950)
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/619d4d7e-bb39-4f00-a752-784f80a726e7)
+
+Il reste seuelement mettre à jour le reste des variables, comme les secrets pour la base de données pour ne pas avoir de mots de passe dans notre code.
 
 ### Lancement des tests après le `build` d'image Docker
 On aimerait ajouter une étape des tests juste après que l'image Docker soit construit pour vérifier si l'image est fonctionnel. 
