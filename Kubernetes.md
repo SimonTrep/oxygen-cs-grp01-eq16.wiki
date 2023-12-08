@@ -58,6 +58,4 @@ Pour se conformer aux exigences du laboratoire, nous avons ajouté des restricti
   
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/a6cacc4f-20da-4d90-b03d-85434a2e1e95)
 
-On est ainsi en dessous des limites établies dans le laboratoire:
-CPU : 500m
-Memory : 500Mi 
+On est ainsi en dessous des limites établies dans le laboratoire, qui sont de 500Mi pour la mémoire et 500m pour le CPU.
