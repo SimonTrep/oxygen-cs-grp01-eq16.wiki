@@ -3,11 +3,11 @@
 Pour pouvoir utiliser Kubernetes, il faut suivre les étapes suivantes:
 
 - installer kubectl
-- setter la variable d'environnement KUBECONFIG avec le chemin où vous avez mis le fichier kubeconf.yaml donné par le chargé de TP sur discord. Dans l'exemple si dessous, j'ai renommé ce fichier en ```config.yaml``` et l'avais mis dans le repertoire ```~/.kube/```:
+- setter la variable d'environnement KUBECONFIG avec le chemin où vous avez mis le fichier kubeconf.yaml donné par le chargé de TP sur discord. Dans l'exemple ci-dessous, j'ai renommé ce fichier en ```config.yaml``` et l'avais mis dans le répertoire ```~/.kube/```:
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/d1a2f0c1-e178-4193-9a81-b654fab25069)
 
-- valider que vous êtes bien installé avec ```kubectl config view```:
+- valider que c'est bien installé avec ```kubectl config view```:
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/317a6db8-e14e-405d-b52d-1aee48ea49ef)
 
@@ -31,7 +31,7 @@ On peut vérifier n'importe quand si les applications roulent bien dans le cloud
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/f5eb6987-8a63-4a79-bcca-cfe4e1daae3b)
 
-À noter que l'exécution de l'application Métriques en temps réel est légèrement différent, puisque l'application a besoin de savoir le mappage des ports. On vérifie le nom de service avec la commande ```kubectl get service```:
+À noter que l'exécution de l'application Métriques en temps réel est légèrement différente, puisque l'application a besoin de savoir le mappage des ports. On vérifie le nom de service avec la commande ```kubectl get service```:
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/2752f015-6a22-41b2-abab-067e5c088250)
 
 Par la suite, on fait le port-forward ```kubectl port-forward svc/metrics-service 8000:6000```:
@@ -45,7 +45,7 @@ On est capable d'interagir avec l'application:
 ## Automatisation
 
 ### Solution initiale 
-Pour mettre en place la partie d'automatisation du déploiement de dernier image sur Kubernetes, nous avons d'abord créé une étape dans notre pipeline de déploiement qui se déclenchait après que les tests ont été exécutés avec succès et que la nouvelle version d'image a été mis dans DockerHub:
+Pour mettre en place la partie d'automatisation du déploiement de dernier image sur Kubernetes, nous avons d'abord créé une étape dans notre pipeline de déploiement qui se déclenchait après que les tests ont été exécutés avec succès et que la nouvelle version d'image a été mise dans DockerHub:
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/8f3d0842-ce76-41da-aa63-a07b01a3c8fc)
 
@@ -59,7 +59,7 @@ Pour cette raison, nous avons implémenté une autre solution qui s'agit d'un sc
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/9becc356-bb06-4cda-8ee6-9e348a30a1f8)
 
-Si une nouvelle version d'image a été détécté dans le dépôt, le script tue le pod Kubernetes. Par la suite, Kubernetes part de nouveau un pod automatiquement (puisque dans le fichier YAML nous avons établit le nombre de ```replicas``` à 1):
+Si une nouvelle version d'image a été détectée dans le dépôt, le script tue le pod Kubernetes. Par la suite, Kubernetes part de nouveau un pod automatiquement (puisque dans le fichier YAML nous avons établit le nombre de ```replicas``` à 1):
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/5844d113-b1c1-479a-a7db-aa0bf931bfb8)
 
