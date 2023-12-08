@@ -51,3 +51,13 @@ Si une nouvelle version d'image a été détécté dans le dépôt, le script tu
 Ensuite, Kubernetes _pull_ l'image Docker puisque c'est comme ça qu'on a configuré notre _Deployment_, à l'aide de champ ```imagePullPolicy: Always```:
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/eea95f32-5b0a-4de6-b8f7-9149608b0e2f)
+
+## Ressources
+
+Pour se conformer aux exigences du laboratoire, nous avons ajouté des restrictions en termes de CPU et de mémoire dans _Deployment_ Kubernetes:
+  
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/a6cacc4f-20da-4d90-b03d-85434a2e1e95)
+
+On est ainsi en dessous des limites établies dans le laboratoire:
+CPU : 500m
+Memory : 500Mi 
