@@ -1,3 +1,5 @@
+## Utilisation
+
 Les deux applications, Oxygène-CS et Métriques sont déployées dans un cluster Kubernetes.
 Nous avons aussi déployé un cron job là-dedans.
 
@@ -21,8 +23,29 @@ Par la suite, on fait le port-forward ```kubectl port-forward svc/metrics-servic
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/90b9a3ea-536c-453f-a1c8-e5d5c9f83bda)
 
-Et on est capable de faire des requêtes:
+On est capable d'interagir avec l'application:
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/86fcfeb2-0b11-4986-8a86-0a3b0ce8fdaa)
 
+## Automatisation
 
+### Solution initiale 
+Pour mettre en place la partie d'automatisation du déploiement de dernier image sur Kubernetes, nous avons d'abord créé une étape dans notre pipeline de déploiement qui se déclenchait après que les tests ont été exécutés avec succès et que la nouvelle version d'image a été mis dans DockerHub:
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/8f3d0842-ce76-41da-aa63-a07b01a3c8fc)
+
+Par contre, nous nous sommes rendus compte que le GitHub Actions runner ne peut pas parler à notre cluster Kubernetes puisque ce dernier est seulement accessible à travers le VPN de l'ÉTS. Nous avons compris ainsi que cette solution ne peut pas être mise en place, puisque le GitHub runner reçoit toujours une erreur de _timeout_ du serveur:
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/d4ccfafd-7bdd-4ed1-a251-cca8418e684e)
+
+### Solution finale 
+
+Pour cette raison, nous avons implémenté une autre solution qui s'agit d'un script qui demande à chaque 10 secondes à DockerHub s'il y avait une nouvelle version de l'image qui a été _push_ dans le dépôt. La détection d'une nouvelle version se fait à travers la comparaison de sha:
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/9becc356-bb06-4cda-8ee6-9e348a30a1f8)
+
+Si une nouvelle version d'image a été détécté dans le dépôt, le script tue le pod Kubernetes. Par la suite, Kubernetes part de nouveau un pod automatiquement (puisque dans le fichier YAML nous avons établit le nombre de ```replicas``` à 1):
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/5844d113-b1c1-479a-a7db-aa0bf931bfb8)
+
+Ensuite, Kubernetes _pull_ l'image Docker puisque c'est comme ça qu'on a configuré notre _Deployment_, à l'aide de champ ```imagePullPolicy: Always```.
