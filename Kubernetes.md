@@ -48,4 +48,6 @@ Si une nouvelle version d'image a été détécté dans le dépôt, le script tu
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/5844d113-b1c1-479a-a7db-aa0bf931bfb8)
 
-Ensuite, Kubernetes _pull_ l'image Docker puisque c'est comme ça qu'on a configuré notre _Deployment_, à l'aide de champ ```imagePullPolicy: Always```.
+Ensuite, Kubernetes _pull_ l'image Docker puisque c'est comme ça qu'on a configuré notre _Deployment_, à l'aide de champ ```imagePullPolicy: Always```:
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/eea95f32-5b0a-4de6-b8f7-9149608b0e2f)
