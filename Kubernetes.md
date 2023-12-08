@@ -54,7 +54,7 @@ On est capable d'interagir avec l'application:
 
 L'équipe avait également comme mandat d'ajouter une tâche chronique pour sauvegarder l'état du tableau Kanban du projet Oxygen-cs. Pour se faire, nous avons dû modifier légèrement le code fourni qui décrit le "cron-job" pour avoir le résultat suivant:
 
-`* * * * * sh /home/cronjob.sh http://metrics-app:8000/snapshot/2 >> /var/log/cron`
+`* * * * * sh /home/cronjob.sh http://metrics-service.team16-namespace.svc.microk8s:8000/snapshot/2 > /var/log/cron`
 
 Les 5 * signifient que la tâche sera faite a chaque jour de la semaine. Le script bash contenue dans cronjob.sh et le "end-point" http://metrics-app:8000/snapshot/2 sera également appelé.
 
