@@ -47,10 +47,15 @@ On est capable d'interagir avec l'application:
 ### Tâche chronique
 
 L'équipe avait également comme mandat d'ajouter une tâche chronique pour sauvegarder l'état du tableau Kanban du projet Oxygen-cs. Pour se faire, nous avons dû modifier légèrement le code fourni qui décrit le "cron-job" pour avoir le résultat suivant:
+
 `* * * * * sh /home/cronjob.sh http://metrics-app:8000/snapshot/2 >> /var/log/cron`
+
 Les 5 * signifient que la tâche sera faite a chaque jour de la semaine. Le script bash contenue dans cronjob.sh et le "end-point" http://metrics-app:8000/snapshot/2 sera également appelé.
+
 Une fois déployé nous pouvons observer le résultat suivant:
+
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/58221264/805847db-ea76-4e15-aa94-3bea01b630dc)
+
 Le snapshot est correctement sauvegardé dans la base de données.
 
 ### Solution initiale 
