@@ -11,6 +11,12 @@ Pour pouvoir utiliser Kubernetes, il faut suivre les étapes suivantes:
 
 ![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/317a6db8-e14e-405d-b52d-1aee48ea49ef)
 
+### Base de données
+
+Aucune installation ou déploiement n'est nécéssaire pour la base de données. Celle-ci a été déployé lors du premier laboratoire sur la plateforme infonuagique Azure. Elle est disponible a travers une chaine de connexion SQL contenant les identifiants de la base de données.
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/58221264/89ffb3d3-9be2-429a-814a-55850f784e8d)
+
 
 
 ## Utilisation
