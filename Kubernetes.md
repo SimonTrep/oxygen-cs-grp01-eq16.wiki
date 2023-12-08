@@ -1,3 +1,18 @@
+## Configuration
+
+Pour pouvoir utiliser Kubernetes, il faut suivre les étapes suivantes:
+
+- installer kubectl
+- setter la variable d'environnement KUBECONFIG avec le chemin où vous avez mis le fichier kubeconf.yaml donné par le chargé de TP sur discord. Dans l'exemple si dessous, j'ai renommé ce fichier en ```config.yaml``` et l'avais mis dans le repertoire ```~/.kube/```:
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/d1a2f0c1-e178-4193-9a81-b654fab25069)
+
+- valider que vous êtes bien installé avec ```kubectl config view```:
+
+![image](https://github.com/SimonTrep/oxygen-cs-grp01-eq16/assets/77163922/317a6db8-e14e-405d-b52d-1aee48ea49ef)
+
+
+
 ## Utilisation
 
 Les deux applications, Oxygène-CS et Métriques sont déployées dans un cluster Kubernetes.
